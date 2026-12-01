@@ -56,9 +56,12 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&xiao_d 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        // Disable pmw3610 driver's coarse scroll mode via dummy layer 99 so
+        // ZMK's &trackball_listener (zip_xy_to_scroll_mapper + zip_scroll_scaler)
+        // controls Layer 5 scroll speed cleanly without double-scaling.
         automouse-layer = <4>;
         snipe-layers = <7>;
-        scroll-layers = <5>;
+        scroll-layers = <99>;
     };
 };
 
